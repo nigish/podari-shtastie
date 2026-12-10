@@ -4,53 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>По Коледа стават чудеса · Naughty Kids Club</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--sage:#98A870;--green:#3E6A4C;--cream:#FBF6EC;--pink:#FCD7E1;--rose:#B4475F;--brown:#7A5B47;--line:#E8DFCC}
+  /* Naughty Kids Club palette: cream, bright green, orange, purple, lime, soft pink */
+  :root{--green:#13843E;--deep:#0B6B30;--cream:#FBF7E8;--orange:#F2853A;--purple:#3F2E85;--lime:#C6D85A;--pink:#F9D5DD;--rose:#E0567A;--ink:#24312A;--line:#ECE5CF}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--cream);font:16px/1.5 Inter,system-ui,sans-serif;color:#2b3a2f}
-  header{background:var(--sage);color:#FCF6CF;text-align:center;padding:30px 18px 26px}
-  header small{display:block;font:600 12px Inter;letter-spacing:3px;text-transform:uppercase;opacity:.9}
-  header h1{font:400 50px/1.05 'Great Vibes',cursive;margin:8px 0 6px}
-  header p{margin:0;font:500 16px/1.5 'Playfair Display',serif}
+  body{margin:0;background:var(--cream);font:16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink)}
+  header{position:relative;overflow:hidden;background:var(--cream);text-align:center;padding:30px 18px 26px;border-bottom:3px solid var(--lime)}
+  header::before{content:"";position:absolute;right:-60px;top:-70px;width:190px;height:170px;background:var(--orange);border-radius:58% 42% 55% 45%/50% 60% 40% 50%}
+  header::after{content:"";position:absolute;left:-50px;bottom:-60px;width:150px;height:120px;background:var(--lime);border-radius:45% 55% 40% 60%/55% 45% 55% 45%}
+  header > *{position:relative;z-index:1}
+  header small{display:block;font:800 13px Rubik;letter-spacing:3px;text-transform:uppercase;color:var(--orange)}
+  header h1{font:900 38px/1.05 Rubik,sans-serif;text-transform:uppercase;color:var(--green);margin:10px 0 8px;letter-spacing:-.5px}
+  header p{margin:0;font:700 16px/1.5 Nunito;color:var(--purple)}
   main{max-width:620px;margin:0 auto;padding:16px 16px 140px}
-  .box{background:#fff;border-radius:18px;padding:16px 18px;margin:14px 0;font-size:15px}
+  .box{background:#fff;border-radius:20px;padding:16px 18px;margin:14px 0;font-size:15px}
   .box b{color:var(--green)}
   .stats{display:flex;gap:10px;margin:14px 0}
-  .stat{flex:1;background:#fff;border-radius:16px;padding:12px;text-align:center}
-  .stat b{display:block;font:600 26px 'Playfair Display',serif;color:var(--green)}
-  .stat span{font-size:13px;color:var(--brown)}
+  .stat{flex:1;background:#fff;border-radius:18px;padding:12px;text-align:center}
+  .stat b{display:block;font:900 28px Rubik;color:var(--orange)}
+  .stat span{font-size:13px;color:var(--purple);font-weight:700}
   .filters{display:flex;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
-  .filters button{border:1.5px solid var(--sage);background:#fff;color:var(--green);border-radius:99px;padding:7px 14px;font:600 14px Inter;cursor:pointer}
-  .filters button.on{background:var(--green);border-color:var(--green);color:#fff}
-  h2{font:600 20px 'Playfair Display',serif;color:var(--green);margin:22px 0 8px}
-  .item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;border:2px solid transparent}
+  .filters button{border:2px solid var(--green);background:#fff;color:var(--green);border-radius:99px;padding:7px 14px;font:800 14px Nunito;cursor:pointer}
+  .filters button.on{background:var(--green);color:#fff}
+  h2{font:900 20px Rubik;text-transform:uppercase;color:var(--green);margin:24px 0 8px;letter-spacing:.5px}
+  .item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin:8px 0;border:2px solid transparent}
   .item.zero{border-color:var(--pink)}
-  .item.done{opacity:.55}
   .item.sel{border-color:var(--green)}
   .info{flex:1;min-width:0}
-  .name{font-weight:600}
-  .badge{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 10px;margin-top:4px}
+  .name{font-weight:800}
+  .badge{display:inline-block;font-size:12.5px;font-weight:800;border-radius:99px;padding:2px 10px;margin-top:4px}
   .b0{background:var(--pink);color:var(--rose)}
-  .b1{background:#EEF2E4;color:var(--green)}
+  .b1{background:#EEF4D2;color:var(--deep)}
   .bd{background:#E6E6E6;color:#666}
   .step{display:flex;align-items:center;gap:6px;flex:none}
-  .step button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--sage);background:#fff;color:var(--green);font:600 20px Inter;cursor:pointer;line-height:1}
-  .step output{min-width:22px;text-align:center;font-weight:700;color:var(--green)}
-  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
+  .step button{width:36px;height:36px;border-radius:50%;border:2px solid var(--green);background:#fff;color:var(--green);font:800 20px Nunito;cursor:pointer;line-height:1}
+  .step output{min-width:22px;text-align:center;font-weight:800;color:var(--green)}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--lime);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
   .bar .in{max-width:620px;margin:0 auto;display:flex;gap:12px;align-items:center}
-  .bar span{flex:1;font-size:14px;color:var(--brown)}
-  .btn{background:var(--green);color:#fff;border:0;border-radius:99px;padding:13px 22px;font:700 15px Inter;cursor:pointer}
+  .bar span{flex:1;font-size:14px;color:var(--purple);font-weight:700}
+  .btn{background:var(--orange);color:#fff;border:0;border-radius:99px;padding:13px 22px;font:800 15px Nunito;cursor:pointer}
   .btn:disabled{opacity:.6}
   #form{display:none}
-  label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px;color:var(--green)}
-  input,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:16px Inter;background:#fff}
-  .sum{font-size:14px;color:var(--brown);margin:0;padding-left:18px}
-  .err{color:var(--rose);font-weight:600;font-size:14px;margin-top:10px}
+  label{display:block;font-weight:800;font-size:14px;margin:12px 0 4px;color:var(--green)}
+  input,textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 12px;font:16px Nunito;background:#fff}
+  .sum{font-size:14px;color:var(--purple);margin:0;padding-left:18px}
+  .err{color:var(--rose);font-weight:800;font-size:14px;margin-top:10px}
   #done{display:none;text-align:center}
-  #done h3{font:400 44px/1.1 'Great Vibes',cursive;color:var(--green);margin:10px 0 4px}
-  .muted{color:var(--brown);font-size:13.5px}
-  .loading{text-align:center;color:var(--brown);padding:40px 0}
+  #done h3{font:900 30px/1.1 Rubik;text-transform:uppercase;color:var(--green);margin:10px 0 4px}
+  .muted{color:#6B5E7A;font-size:13.5px}
+  .loading{text-align:center;color:var(--purple);padding:40px 0}
 </style>
 </head>
 <body>
@@ -79,7 +82,7 @@
     <div class="muted" style="margin-top:8px">Името ти го виждаме само ние. В списъка се показва единствено броят.</div>
     <div class="err" id="err"></div>
     <button class="btn" id="send" style="width:100%;margin-top:14px">Записвам се</button>
-    <button class="btn" id="back" style="width:100%;margin-top:8px;background:#fff;color:var(--green);border:1.5px solid var(--sage)">Назад към списъка</button>
+    <button class="btn" id="back" style="width:100%;margin-top:8px;background:#fff;color:var(--green);border:2px solid var(--green)">Назад към списъка</button>
   </div>
 
   <div class="box" id="done">
