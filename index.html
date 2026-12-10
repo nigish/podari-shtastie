@@ -184,7 +184,7 @@
       state = r.state; sel = {};
       $('thx').textContent = r.first ? `Благодарим, ${r.first}!` : 'Благодарим!';
       summary($('dsum'), r.items);
-      $('dwhere').textContent = `Очакваме те на ${state.event.date}, ${state.event.time} · ${state.event.place}`;
+      $('dwhere').textContent = `Очакваме те в ${state.event.date.replace(' 2026','')}, ${state.event.time} · ${state.event.place}`;
       $('form').style.display='none'; $('done').style.display='block'; window.scrollTo(0,0);
     }).withFailureHandler(() => {
       $('send').disabled = false; $('send').textContent = 'Записвам се';
