@@ -75,9 +75,8 @@
     <h2 style="margin-top:0">Почти готово</h2>
     <ul class="sum" id="sum"></ul>
     <label for="nm">Име</label><input id="nm" autocomplete="name">
-    <label for="ph">Телефон</label><input id="ph" type="tel" autocomplete="tel">
     <label for="nt">Бележка (по желание)</label><textarea id="nt" rows="2" placeholder="напр. ще дойда следобед"></textarea>
-    <div class="muted" style="margin-top:8px">Името и телефонът ги виждаме само ние. В списъка се показва единствено броят.</div>
+    <div class="muted" style="margin-top:8px">Името ти го виждаме само ние. В списъка се показва единствено броят.</div>
     <div class="err" id="err"></div>
     <button class="btn" id="send" style="width:100%;margin-top:14px">Записвам се</button>
     <button class="btn" id="back" style="width:100%;margin-top:8px;background:#fff;color:var(--green);border:1.5px solid var(--sage)">Назад към списъка</button>
@@ -175,9 +174,9 @@
   $('back').onclick = () => { $('form').style.display='none'; $('list').style.display='block'; render(); };
 
   $('send').onclick = () => {
-    const d = {name:$('nm').value, phone:$('ph').value, note:$('nt').value,
+    const d = {name:$('nm').value, phone:'—', note:$('nt').value,
                items:Object.entries(sel).map(([name,qty])=>({name,qty}))};
-    if (!d.name.trim() || !d.phone.trim()) { $('err').textContent='Моля, напиши име и телефон.'; return; }
+    if (!d.name.trim()) { $('err').textContent='Моля, напиши името си.'; return; }
     $('send').disabled = true; $('send').textContent = 'Записваме…';
     google.script.run.withSuccessHandler(r => {
       $('send').disabled = false; $('send').textContent = 'Записвам се';
