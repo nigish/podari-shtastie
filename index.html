@@ -97,7 +97,7 @@
 <script>
   // Hosted outside Google (GitHub Pages): talk to the Apps Script as a JSON API.
   // credentials:'omit' = no Google cookies, so visitors' multiple Google accounts can't break it.
-  const API = "https://script.google.com/macros/s/AKfycbww39WT_TrxraQ4HWL9mcLbJX2jyPCky-yTyO3lFUXLZsrq3-OVZdNS5DJ2swHeQcsa/exec";
+  const API = "https://script.google.com/macros/s/AKfycbyxDtsceCNZxr4CAo-gMA0H0qaAA2WsRrRtaxIndYk1hL1VeoPMSvue3gsp-ptScU5W/exec";
   if (typeof google === 'undefined' && !location.search.includes('demo')) {
     const call = (opts, ok, fail) => fetch(opts.url, {method: opts.method || 'GET', body: opts.body,
         headers: opts.body ? {'Content-Type': 'text/plain;charset=utf-8'} : undefined, credentials: 'omit', redirect: 'follow'})
