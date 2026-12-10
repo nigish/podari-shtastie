@@ -136,14 +136,14 @@
     let html = `<div class="stats"><div class="stat"><b>${zero}</b><span>${zero===1?'продукт чака':'продукта чакат'} първа заявка</span></div>
       <div class="stat"><b>♡</b><span>всяка бройка помага</span></div></div>
       <div class="filters"><button data-f="all" class="${filter==='all'?'on':''}">Всички</button>
-      <button data-f="zero" class="${filter==='zero'?'on':''}">Най-нужни сега (${zero})</button></div>`;
+      <button data-f="zero" class="${filter==='zero'?'on':''}">Няма заявки (${zero})</button></div>`;
     ['Храна','Хигиена'].forEach(cat => {
       const list = items.filter(i => i.cat === cat && (filter==='all' || i.taken===0)).sort((a,b)=>(a.taken===0?0:1)-(b.taken===0?0:1));
       if (!list.length) return;
       html += `<h2>${cat}</h2>`;
       list.forEach(i => {
         const need = i.target && i.taken < i.target;
-        const badge = i.taken === 0 ? `<span class="badge b0">Най-нужно сега</span>`
+        const badge = i.taken === 0 ? `<span class="badge b0">Няма заявки</span>`
           : need ? `<span class="badge b0">Има заявки · още са нужни</span>`
           : `<span class="badge b1">Има заявки · още са добре дошли</span>`;
         const q = sel[i.name] || 0;
