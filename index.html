@@ -2,6 +2,7 @@
 <html lang="bg">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>По Коледа стават чудеса · Naughty Kids Club</title>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -101,9 +102,12 @@
   // credentials:'omit' = no Google cookies, so visitors' multiple Google accounts can't break it.
   const API = "https://script.google.com/macros/s/AKfycbyxDtsceCNZxr4CAo-gMA0H0qaAA2WsRrRtaxIndYk1hL1VeoPMSvue3gsp-ptScU5W/exec";
   if (typeof google === 'undefined' && !location.search.includes('demo')) {
-    const call = (opts, ok, fail) => fetch(opts.url, {method: opts.method || 'GET', body: opts.body,
+    const once = opts => fetch(opts.url, {method: opts.method || 'GET', body: opts.body, cache: 'no-store',
         headers: opts.body ? {'Content-Type': 'text/plain;charset=utf-8'} : undefined, credentials: 'omit', redirect: 'follow'})
-      .then(r => r.json()).then(ok).catch(e => fail && fail(e));
+      .then(r => r.json());
+    // one automatic retry (slow mobile networks, Google cold start)
+    const call = (opts, ok, fail) => once(opts).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => once(opts)))
+      .then(ok).catch(e => fail && fail(e));
     window.google = {script: {run: (function mk(ok, fail) { return {
       withSuccessHandler: f => mk(f, fail), withFailureHandler: f => mk(ok, f),
       getState: () => call({url: API + '?action=state'}, ok, fail),
@@ -191,7 +195,7 @@
       $('form').style.display='none'; $('done').style.display='block'; window.scrollTo(0,0);
     }).withFailureHandler(() => {
       $('send').disabled = false; $('send').textContent = 'Записвам се';
-      $('err').textContent = 'Нещо се обърка. Опитай пак или ни пиши в Instagram @momsofsofia.';
+      $('err').textContent = 'Нещо се обърка. Моля, презареди страницата и опитай пак. Ако пак не стане, пиши ни в Instagram @momsofsofia.';
     }).pledge(d);
   };
   $('again').onclick = () => { $('done').style.display='none'; $('list').style.display='block'; render(); window.scrollTo(0,0); };
