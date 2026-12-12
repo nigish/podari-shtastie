@@ -141,7 +141,7 @@
       <div class="stat"><b>♡</b><span>всяка бройка помага</span></div></div>
       <div class="filters"><button data-f="all" class="${filter==='all'?'on':''}">Всички</button>
       <button data-f="zero" class="${filter==='zero'?'on':''}">Няма заявки (${zero})</button></div>`;
-    ['Храна','Хигиена'].forEach(cat => {
+    [...new Set(items.map(i => i.cat))].forEach(cat => {
       const list = items.filter(i => i.cat === cat && (filter==='all' || i.taken===0)).sort((a,b)=>(a.taken===0?0:1)-(b.taken===0?0:1));
       if (!list.length) return;
       html += `<h2>${cat}</h2>`;
